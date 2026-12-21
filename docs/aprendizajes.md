@@ -16,6 +16,16 @@ Notas que se van tomando mientras se desarrolla la aplicación (Java + OpenXava 
 
 ## 3. Patrones de OpenXava
 
+### Pasar de OpenXava 7 a OpenXava 8
+
+- OpenXava 8 requiere Java 17 y usa **Jakarta EE**. Hay que cambiar los `import javax.persistence`, `javax.transaction`, `javax.servlet`… por `jakarta.*`.
+- **OpenXava 7 traía Jersey (JAX-RS) y JAXB; OpenXava 8 no.** El código que usaba `javax.ws.rs.core.Response` o `javax.xml.bind.ValidationException` deja de compilar al pasar a `jakarta`. Antes de dar por hecho que una librería viene con OpenXava, compruébalo con `mvn dependency:tree`. JAXB aparece, pero solo en el ámbito `runtime`, así que no sirve para compilar.
+- En la librería común se sustituyeron por clases propias, sin añadir dependencias: `Respuesta` y `ValidationErrorException`.
+- OpenXava 8 arranca con **Spring Boot**, desde una clase `Application` que extiende `OpenXavaApplication`. `AppServer.run()` ya no existe.
+- La plantilla oficial del `pom.xml` está en el arquetipo `org.openxava:openxava-archetype` de Maven Central (`archetype-resources/pom.xml`).
+- Para Lombok, PostgreSQL y Flyway, usa las versiones que gestiona el Spring Boot que trae OpenXava (`spring-boot-dependencies`).
+- `mvn compile` falla con "generated-sources\annotations does not exist" si el proyecto aún no tiene ninguna clase Java. Desaparece en cuanto hay una.
+
 ---
 
 ## 4. Metodología de trabajo

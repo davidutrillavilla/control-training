@@ -23,7 +23,16 @@ Por **módulos de dominio**, como pide el [estándar 03](docs/estandares/03-arqu
   - `shared/`: configuración común.
   - `run/`: arranque con el servidor embebido.
   - `entrenamiento/` y `cuerpo/`: los módulos. Cada uno tiene `model`, `actions`, `dto`, `service`, `dao`, `util`, `calculators` y `validators`. `api` e `integration` se añadirán si hacen falta.
-- `libreriaGeneral/`: copia propia de la librería común (`OXServiceAction`, `UtilDao`…), con las mismas carpetas que en GestHogarOX_2.0, incluido el nombre `acccionOX`.
+- `libreriaGeneral/`: copia propia de la librería común (`OXServiceAction`, `UtilDao`…), con las mismas carpetas que en GestHogarOX_2.0, incluido el nombre `acccionOX`. Diferencias con la de GestHogar:
+  - Usa `jakarta.*` en lugar de `javax.*` y está en UTF-8.
+  - Sin la clase de arranque `tuaplicacion`.
+  - Los servicios devuelven **`Respuesta`** (`Respuesta.ok(x)` / `Respuesta.error(msg)`) en lugar de JAX-RS `Response`.
+  - Los errores se lanzan con la **`ValidationErrorException`** propia (`util.exception`) en lugar de la de JAXB. OpenXava 8 no trae ni JAX-RS ni JAXB.
+  - Pendiente frente al estándar:
+    - `UtilDao` graba por JDBC sin JPA.
+    - `DataBaseManager` tiene las credenciales en el código.
+    - `UtilDao.find()` deja la conexión abierta.
+    - Los logs usan `java.util.logging` en lugar de `@Slf4j`.
 - Recursos:
   - `db/migration` (Flyway, según el estándar)
   - `i18n`
