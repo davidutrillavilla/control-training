@@ -22,6 +22,8 @@
 		<lombok.version>1.18.48</lombok.version>
 		<postgresql.version>42.7.14</postgresql.version>
 		<flyway.version>12.4.0</flyway.version>
+		<!-- Librería común para OpenXava 8 (proyecto maven\LibreriaGeneral_2.0, instalada con mvn install) -->
+		<libreria-general.version>3.0</libreria-general.version>
 	</properties>
 
 	<dependencies>
@@ -29,6 +31,13 @@
 			<groupId>org.openxava</groupId>
 			<artifactId>openxava</artifactId>
 			<version>${openxava.version}</version>
+		</dependency>
+
+		<!-- Librería común: OXServiceAction, UtilDao, Respuesta… (paquete com.libreriaGeneral) -->
+		<dependency>
+			<groupId>com.dutrilla</groupId>
+			<artifactId>LibreriaGeneral</artifactId>
+			<version>${libreria-general.version}</version>
 		</dependency>
 
 		<!-- Lombok: solo para compilar (estándar 04 · Lombok) -->
