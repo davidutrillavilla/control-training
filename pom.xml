@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!--
+	Basado en la plantilla oficial de OpenXava 8.0.2 (openxava-archetype) y en GestHogarOX_2.0.
+	Estándar: docs/estandares/04-tecnologias.md
+	-->
+
+	<groupId>org.dutrilla</groupId>
+	<artifactId>control-training</artifactId>
+	<version>1.0-SNAPSHOT</version>
+	<packaging>war</packaging>
+
+	<properties>
+		<openxava.version>8.0.2</openxava.version>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<!-- OpenXava 8 funciona con Java 17, 21 y 25. El estándar pide la LTS soportada, mínimo 17 -->
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+		<!-- Mismas versiones que gestiona Spring Boot 4.1.2, el que trae OpenXava 8.0.2 -->
+		<lombok.version>1.18.48</lombok.version>
+		<postgresql.version>42.7.14</postgresql.version>
+		<flyway.version>12.4.0</flyway.version>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>org.openxava</groupId>
+			<artifactId>openxava</artifactId>
+			<version>${openxava.version}</version>
+		</dependency>
+
+		<!-- Lombok: solo para compilar (estándar 04 · Lombok) -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<version>${lombok.version}</version>
+			<scope>provided</scope>
+		</dependency>
+
+		<!-- PostgreSQL: base de datos por defecto del estándar -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<version>${postgresql.version}</version>
+		</dependency>
+
+		<!-- Flyway: migraciones en src/main/resources/db/migration (estándar 03 · Datos) -->
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-core</artifactId>
+			<version>${flyway.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.flywaydb</groupId>
+			<artifactId>flyway-database-postgresql</artifactId>
+			<version>${flyway.version}</version>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<finalName>${project.artifactId}</finalName>
+		<plugins>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<source>${maven.compiler.source}</source>
+					<target>${maven.compiler.target}</target>
+					<encoding>${project.build.sourceEncoding}</encoding>
+				</configuration>
+			</plugin>
+
+			<!-- Copia los DTD de OpenXava a src/main/resources/xava/dtds al empaquetar -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>unpack</id>
+						<phase>package</phase>
+						<goals>
+							<goal>unpack</goal>
+						</goals>
+						<configuration>
+							<artifactItems>
+								<artifactItem>
+									<groupId>org.openxava</groupId>
+									<artifactId>openxava</artifactId>
+									<version>${openxava.version}</version>
+									<outputDirectory>src/main/resources</outputDirectory>
+									<includes>xava/dtds/*</includes>
+								</artifactItem>
+							</artifactItems>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+
+			<plugin>
+				<artifactId>maven-war-plugin</artifactId>
+				<version>3.5.1</version>
+				<configuration>
+					<packagingExcludes>WEB-INF/lib/ecj-3*.jar,
+						WEB-INF/lib/fontbox-*.jar,
+						WEB-INF/lib/htmlunit-*.jar,
+						WEB-INF/lib/httpclient-*.jar,
+						WEB-INF/lib/httpcore-*.jar,
+						WEB-INF/lib/httpmime-*.jar,
+						WEB-INF/lib/jetty-*.jar,
+						WEB-INF/lib/junit-*.jar,
+						WEB-INF/lib/neko-htmlunit-*.jar,
+						WEB-INF/lib/pdfbox-*.jar,
+						WEB-INF/lib/serializer-*.jar,
+						WEB-INF/lib/websocket-*.jar,
+						WEB-INF/lib/xalan-*.jar,
+						WEB-INF/lib/xercesImpl-*.jar,
+						WEB-INF/lib/xml-apis-*.jar</packagingExcludes>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.2.5</version>
+				<configuration>
+					<skipTests>true</skipTests>
+				</configuration>
+			</plugin>
+
+			<!-- Genera el WAR ejecutable (java -jar) arrancando desde la clase Application -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<version>4.1.2</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>repackage</goal>
+						</goals>
+					</execution>
+				</executions>
+				<configuration>
+					<mainClass>org.dutrilla.controltraining.run.Application</mainClass>
+				</configuration>
+			</plugin>
+
+		</plugins>
+	</build>
+
+	<!-- Procesado de anotaciones (Lombok) obligatorio desde el JDK 25; -proc:full existe desde el JDK 23 -->
+	<profiles>
+		<profile>
+			<id>jdk23-annotation-processing</id>
+			<activation>
+				<jdk>[23,)</jdk>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-compiler-plugin</artifactId>
+						<configuration>
+							<proc>full</proc>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+
+</project>

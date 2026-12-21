@@ -7,7 +7,31 @@ Aplicación web para controlar los entrenamientos del gimnasio y la evolución d
 - Tecnología: **Java + OpenXava**, proyecto **Maven**.
 - IDE: IntelliJ IDEA (carpeta `.idea/`).
 - Repositorio git en `main`, todavía sin remoto.
-- Aún por decidir (lo marca David): versión de OpenXava, paquete Java, base de datos y modelo de datos.
+- Paquete raíz: **`org.dutrilla.controltraining`**.
+- **OpenXava 8.0.2** (usa `jakarta.*`, no `javax.*`) con **Java 17**.
+  - Spring Boot 4.1.2 viene con OpenXava.
+  - Lombok, PostgreSQL y Flyway van en las versiones que gestiona Spring Boot.
+  - El código fuente va en UTF-8.
+- Compilar: `JAVA_HOME` apuntando a `C:\Users\David\.jdks\openjdk-17.0.2` (no hay `JAVA_HOME` global) y `mvn package`. Arranca desde la clase `org.dutrilla.controltraining.run.Application`.
+- Aún por decidir (lo marca David): modelo de datos.
+
+## Estructura
+
+Por **módulos de dominio**, como pide el [estándar 03](docs/estandares/03-arquitectura.md#organización-del-código). Toma como referencia el proyecto `C:\Users\David\maven\GestHogarOX_2.0`.
+
+- `org.dutrilla.controltraining`:
+  - `shared/`: configuración común.
+  - `run/`: arranque con el servidor embebido.
+  - `entrenamiento/` y `cuerpo/`: los módulos. Cada uno tiene `model`, `actions`, `dto`, `service`, `dao`, `util`, `calculators` y `validators`. `api` e `integration` se añadirán si hacen falta.
+- `libreriaGeneral/`: copia propia de la librería común (`OXServiceAction`, `UtilDao`…), con las mismas carpetas que en GestHogarOX_2.0, incluido el nombre `acccionOX`.
+- Recursos:
+  - `db/migration` (Flyway, según el estándar)
+  - `i18n`
+  - `xava`
+  - `META-INF`
+- Web: `webapp/` con `META-INF`, `WEB-INF`, `naviox` y `xava/images`, `xava/style`.
+- Tests en `src/test/java/org/dutrilla/controltraining`.
+- Las carpetas vacías llevan un `.gitkeep` para que git las guarde. Se borra cuando la carpeta tenga contenido.
 
 ## Estándares
 
