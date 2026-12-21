@@ -6,7 +6,7 @@ Aplicación web para controlar los entrenamientos del gimnasio y la evolución d
 
 - Tecnología: **Java + OpenXava**, proyecto **Maven**.
 - IDE: IntelliJ IDEA (carpeta `.idea/`).
-- Repositorio git en `main`, todavía sin remoto.
+- Repositorio git en `main`, con remoto `origin` en GitHub (`davidutrillavilla/control-training`). Solo se sube cuando David lo pide.
 - Paquete raíz: **`org.dutrilla.controltraining`**.
 - **OpenXava 8.0.2** (usa `jakarta.*`, no `javax.*`) con **Java 17**.
   - Spring Boot 4.1.2 viene con OpenXava.
