@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE controllers SYSTEM "dtds/controllers.dtd">
+
+<!--
+Documentación de controladores: https://www.openxava.org/OpenXavaDoc/docs/controllers_es.html
+Controladores por defecto de OpenXava:
+https://github.com/openxava/openxava/blob/master/openxava/src/main/resources/xava/default-controllers.xml
+-->
+
+<controllers>
+
+</controllers>

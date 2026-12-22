@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Basado en la plantilla oficial de OpenXava 8.0.2 -->
+
+<Context>
+
+	<JarScanner scanClassPath="false" />
+	<CookieProcessor sameSiteCookies="lax" /> <!-- Cumple con OWASP -->
+
+</Context>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE application SYSTEM "dtds/application.dtd">
+
+<application name="ControlTraining">
+
+	<!--
+	Cada entidad tiene un módulo por defecto con estos controladores.
+	Los módulos propios se añaden debajo con <module>.
+	-->
+	<default-module>
+		<controller name="Typical"/>
+	</default-module>
+
+</application>

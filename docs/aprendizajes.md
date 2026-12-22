@@ -24,7 +24,26 @@ Notas que se van tomando mientras se desarrolla la aplicación (Java + OpenXava 
 - OpenXava 8 arranca con **Spring Boot**, desde una clase `Application` que extiende `OpenXavaApplication`. `AppServer.run()` ya no existe.
 - La plantilla oficial del `pom.xml` está en el arquetipo `org.openxava:openxava-archetype` de Maven Central (`archetype-resources/pom.xml`).
 - Para Lombok, PostgreSQL y Flyway, usa las versiones que gestiona el Spring Boot que trae OpenXava (`spring-boot-dependencies`).
-- `mvn compile` falla con "generated-sources\annotations does not exist" si el proyecto aún no tiene ninguna clase Java. Desaparece en cuanto hay una.
+- `mvn compile` falla con "generated-sources\annotations does not exist" si el proyecto aún no tiene ninguna clase Java. Desaparece en cuanto hay una. Con los tests pasa lo mismo ("generated-test-sources\test-annotations"). Mientras no haya ninguno, empaqueta con `mvn package -Dmaven.test.skip=true`.
+
+### Arrancar la aplicación
+
+- La configuración mínima sale de la plantilla oficial:
+  - `application.properties`
+  - `META-INF/persistence.xml`
+  - `xava.properties`
+  - `naviox.properties`
+  - `naviox-users.properties`
+  - `xava/application.xml`
+  - `webapp/META-INF/context.xml`
+  - `naviox/welcome.jsp`
+- El nombre de la aplicación en `application.xml` (`ControlTraining`) debe coincidir con:
+  - la fuente de datos de `persistence.xml` (`jdbc/ControlTrainingDS`);
+  - los ficheros i18n (`ControlTraining-labels_es.properties`).
+  - Mejor sin guiones: por eso no se usa el `artifactId` `control-training`.
+- **Los DTD de OpenXava** (`xava/dtds`) se copian a `src/main/resources` en la fase `package`, después de empaquetar los recursos. En un proyecto recién creado el primer WAR sale sin ellos y falla con "JAR entry xava/dtds/application.dtd not found". Se arregla volviendo a empaquetar. Se suben a git, como en la plantilla.
+- Arrancar: `java -jar target/control-training.war`. Si el 8080 está ocupado, añadir `--server.port=8081`. En este PC el 8080 lo usa un Apache (`httpd`).
+- **OpenXava libre no tiene interfaz para móviles.** Con un navegador de móvil, la pantalla de inicio de sesión muestra "La interfaz de usuario para móviles sólo está disponible en XavaPro". La página de bienvenida sí se ve. Afecta al ADR-0001 (mobile-first).
 
 ---
 
