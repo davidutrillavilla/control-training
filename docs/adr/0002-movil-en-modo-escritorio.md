@@ -1,9 +1,9 @@
 # ADR-0002: Usar el móvil en modo "sitio de escritorio"
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 - **Fecha:** 22/12/2026
 - **Autores:** David
-- **Aprobada por:**
+- **Aprobada por:** David (22/12/2026)
 
 ## Contexto
 

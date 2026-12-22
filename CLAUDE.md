@@ -48,8 +48,8 @@ El proyecto sigue el **estándar común de aplicaciones de gestión web** copiad
 - Las desviaciones del estándar se documentan en un ADR en `docs/adr/`, con la [plantilla](docs/estandares/adr/0000-plantilla.md). Qué se aplica y qué no lo decide David.
 - ADR aceptados que cambian el estándar en este proyecto:
   - [ADR-0001](docs/adr/0001-interfaz-mobile-first.md): interfaz **mobile-first**. Cada pantalla se revisa en el móvil (360 px) antes de darla por terminada.
-  - [ADR-0002](docs/adr/0002-movil-en-modo-escritorio.md) (propuesta): en el móvil se usa el modo "sitio de escritorio" del navegador, porque OpenXava libre no tiene interfaz móvil.
-  - [ADR-0003](docs/adr/0003-liquibase-en-lugar-de-flyway.md) (propuesta): las tablas las construye **Liquibase** (no Flyway). Cada entidad nueva o campo nuevo lleva su changeSet en el mismo paso.
+  - [ADR-0002](docs/adr/0002-movil-en-modo-escritorio.md): en el móvil se usa el modo "sitio de escritorio" del navegador, porque OpenXava libre no tiene interfaz móvil.
+  - [ADR-0003](docs/adr/0003-liquibase-en-lugar-de-flyway.md): las tablas las construye **Liquibase** (no Flyway). Cada entidad nueva o campo nuevo lleva su changeSet en el mismo paso.
 - Identidad visual «Verde energía» ([estándar 08](docs/estandares/08-identidad-visual.md)): tokens `--ct-...` en `xava/style/custom.css`, fuentes en `xava/fonts/`, sin pestañas de módulos en la barra superior.
 - `docs/estandares/` es una copia: no se edita aquí. Los cambios se hacen en el original.
 

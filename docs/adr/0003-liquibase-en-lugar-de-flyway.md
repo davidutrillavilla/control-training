@@ -1,9 +1,9 @@
 # ADR-0003: Liquibase en lugar de Flyway para construir las tablas
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 - **Fecha:** 22/12/2026
 - **Autores:** David
-- **Aprobada por:**
+- **Aprobada por:** David (22/12/2026)
 
 ## Contexto
 
