@@ -58,3 +58,10 @@ Notas que se van tomando mientras se desarrolla la aplicación (Java + OpenXava 
 - **Hablar siempre en el idioma de la persona**, también en los resúmenes largos.
 - **Leer archivos propios de Drive sin Google Drive para escritorio.** El conector de Drive no ve carpetas creadas a mano. Alternativa: abrir la carpeta en el navegador integrado de Claude (con la sesión de Google iniciada), abrir cada `.md` en el visor y pulsar el botón `<>` para ver el Markdown original; así se copia exacto, con tablas y enlaces.
 - **CLAUDE.md en la raíz del proyecto** con los datos del proyecto, la forma de trabajar y la regla de anotar aprendizajes. Claude lo lee automáticamente.
+
+### Estilos en OpenXava 8
+
+- El aspecto se controla con **variables CSS** (`--accent-color`, `--module-header-background`, `--messages-color`…), definidas en `base.css` y `light.css` del jar (`META-INF/resources/xava/style/`). Para cambiar el tema basta con redefinirlas en `xava/style/custom.css`, sin copiar estilos de OpenXava.
+- `custom.css` se sirve con `?ox=8.0.2`: el navegador lo guarda en caché y no ve los cambios. Recargar con Ctrl+F5.
+- **Fuentes propias en `xava/fonts/`, no en `xava/style/`.** OpenXava atiende `/xava/style/*` con su `CSSServlet`, que solo entrega `.css`: un `.woff2` ahí sale con 200 pero vacío ("Failed to decode downloaded font"). En `xava/fonts/` las sirve Tomcat con su tipo `font/woff2`.
+- Solo tema claro: `styleCSS=light.css` y `themes=` vacío en `xava.properties` (sin temas desaparece el selector).

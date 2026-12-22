@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Esquema dutrilla_training y tablas del módulo entrenamiento:
+    cardio, superior, inferior y dia_entrenamiento.
+
+    Si el esquema o una tabla ya existen (por ejemplo, porque Hibernate los creó en la base
+    de desarrollo antes de usar Liquibase), el cambio se marca como aplicado sin tocarlos (MARK_RAN).
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="001-01-esquema" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM information_schema.schemata
+                WHERE UPPER(schema_name) = 'DUTRILLA_TRAINING'
+            </sqlCheck>
+        </preConditions>
+        <sql>CREATE SCHEMA dutrilla_training</sql>
+    </changeSet>
+
+    <changeSet id="001-02-cardio" author="david">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists schemaName="dutrilla_training" tableName="cardio"/></not>
+        </preConditions>
+        <createTable schemaName="dutrilla_training" tableName="cardio"
+                     remarks="Tiempo de cada tipo de cardio en un día">
+            <column name="id" type="VARCHAR(32)">
+                <constraints primaryKey="true" primaryKeyName="pk_cardio"/>
+            </column>
+            <column name="fecha" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="marcha" type="TIME"/>
+            <column name="correr" type="TIME"/>
+            <column name="bici" type="TIME"/>
+            <column name="eliptica" type="TIME"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="001-03-superior" author="david">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists schemaName="dutrilla_training" tableName="superior"/></not>
+        </preConditions>
+        <createTable schemaName="dutrilla_training" tableName="superior"
+                     remarks="Series de tren superior en un día">
+            <column name="id" type="VARCHAR(32)">
+                <constraints primaryKey="true" primaryKeyName="pk_superior"/>
+            </column>
+            <column name="fecha" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="series_biceps" type="INT"/>
+            <column name="series_triceps" type="INT"/>
+            <column name="series_pecho" type="INT"/>
+            <column name="series_hombro" type="INT"/>
+            <column name="series_abdominales" type="INT"/>
+            <column name="series_lumbares" type="INT"/>
+            <column name="series_dorsales" type="INT"/>
+            <column name="series_espalda" type="INT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="001-04-inferior" author="david">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists schemaName="dutrilla_training" tableName="inferior"/></not>
+        </preConditions>
+        <createTable schemaName="dutrilla_training" tableName="inferior"
+                     remarks="Series de tren inferior en un día">
+            <column name="id" type="VARCHAR(32)">
+                <constraints primaryKey="true" primaryKeyName="pk_inferior"/>
+            </column>
+            <column name="fecha" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="series_gemelos" type="INT"/>
+            <column name="series_biceps" type="INT"/>
+            <column name="series_triceps" type="INT"/>
+            <column name="series_sentadillas" type="INT"/>
+            <column name="series_abductores" type="INT"/>
+            <column name="series_aductores" type="INT"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="001-05-dia-entrenamiento" author="david">
+        <preConditions onFail="MARK_RAN">
+            <not><tableExists schemaName="dutrilla_training" tableName="dia_entrenamiento"/></not>
+        </preConditions>
+        <createTable schemaName="dutrilla_training" tableName="dia_entrenamiento"
+                     remarks="Día de entrenamiento: cardio, superior e inferior de ese día">
+            <column name="id" type="VARCHAR(32)">
+                <constraints primaryKey="true" primaryKeyName="pk_dia_entrenamiento"/>
+            </column>
+            <column name="fecha" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <!-- Uno a uno: cada registro solo puede estar en un día (unique) -->
+            <column name="cardio_id" type="VARCHAR(32)">
+                <constraints unique="true" uniqueConstraintName="uk_dia_entrenamiento_cardio"
+                             foreignKeyName="fk_dia_entrenamiento_cardio"
+                             referencedTableSchemaName="dutrilla_training"
+                             referencedTableName="cardio" referencedColumnNames="id"/>
+            </column>
+            <column name="superior_id" type="VARCHAR(32)">
+                <constraints unique="true" uniqueConstraintName="uk_dia_entrenamiento_superior"
+                             foreignKeyName="fk_dia_entrenamiento_superior"
+                             referencedTableSchemaName="dutrilla_training"
+                             referencedTableName="superior" referencedColumnNames="id"/>
+            </column>
+            <column name="inferior_id" type="VARCHAR(32)">
+                <constraints unique="true" uniqueConstraintName="uk_dia_entrenamiento_inferior"
+                             foreignKeyName="fk_dia_entrenamiento_inferior"
+                             referencedTableSchemaName="dutrilla_training"
+                             referencedTableName="inferior" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

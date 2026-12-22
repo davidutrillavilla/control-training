@@ -10,10 +10,11 @@ Aplicación web para controlar los entrenamientos del gimnasio y la evolución d
 - Paquete raíz: **`org.dutrilla.controltraining`**.
 - **OpenXava 8.0.2** (usa `jakarta.*`, no `javax.*`) con **Java 17**.
   - Spring Boot 4.1.2 viene con OpenXava.
-  - Lombok, PostgreSQL y Flyway van en las versiones que gestiona Spring Boot.
+  - Lombok, PostgreSQL y Liquibase van en las versiones que gestiona Spring Boot.
   - El código fuente va en UTF-8.
-- Compilar: `JAVA_HOME` apuntando a `C:\Users\David\.jdks\openjdk-17.0.2` (no hay `JAVA_HOME` global) y `mvn package`. Arranca desde la clase `org.dutrilla.controltraining.run.Application`.
-- Aún por decidir (lo marca David): modelo de datos.
+- Compilar: `JAVA_HOME` apuntando a `C:\Users\David\.jdks\openjdk-17.0.2` (no hay `JAVA_HOME` global) y `mvn package`. Arranca desde la clase `org.dutrilla.controltraining.run.Application`. Se abre en http://localhost:8081/ControlTraining (puerto fijado en `application.properties`, porque el 8080 lo ocupa un Apache).
+- Esquema de base de datos: `dutrilla_training` (`hibernate.default_schema` en `persistence.xml`).
+- Modelo de datos: módulo `entrenamiento` con `Cardio`, `Superior`, `Inferior` y `DiaEntrenamiento`. Lo siguiente lo marca David.
 
 ## Estructura
 
@@ -31,7 +32,7 @@ Por **módulos de dominio**, como pide el [estándar 03](docs/estandares/03-arqu
   - Los errores se lanzan con **`ValidationErrorException`** (`com.libreriaGeneral.util.exception`).
   - Lo pendiente frente al estándar está en el `README.md` de la librería.
 - Recursos:
-  - `db/migration` (Flyway, según el estándar)
+  - `db/changelog` (Liquibase, ADR-0003): `db.changelog-master.xml` y un fichero por cambio en `changes/`
   - `i18n`
   - `xava`
   - `META-INF`
@@ -47,6 +48,9 @@ El proyecto sigue el **estándar común de aplicaciones de gestión web** copiad
 - Las desviaciones del estándar se documentan en un ADR en `docs/adr/`, con la [plantilla](docs/estandares/adr/0000-plantilla.md). Qué se aplica y qué no lo decide David.
 - ADR aceptados que cambian el estándar en este proyecto:
   - [ADR-0001](docs/adr/0001-interfaz-mobile-first.md): interfaz **mobile-first**. Cada pantalla se revisa en el móvil (360 px) antes de darla por terminada.
+  - [ADR-0002](docs/adr/0002-movil-en-modo-escritorio.md) (propuesta): en el móvil se usa el modo "sitio de escritorio" del navegador, porque OpenXava libre no tiene interfaz móvil.
+  - [ADR-0003](docs/adr/0003-liquibase-en-lugar-de-flyway.md) (propuesta): las tablas las construye **Liquibase** (no Flyway). Cada entidad nueva o campo nuevo lleva su changeSet en el mismo paso.
+- Identidad visual «Verde energía» ([estándar 08](docs/estandares/08-identidad-visual.md)): tokens `--ct-...` en `xava/style/custom.css`, fuentes en `xava/fonts/`, sin pestañas de módulos en la barra superior.
 - `docs/estandares/` es una copia: no se edita aquí. Los cambios se hacen en el original.
 
 ## Cómo trabajamos

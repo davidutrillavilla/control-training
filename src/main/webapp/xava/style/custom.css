@@ -1,4 +1,178 @@
 /*
-Retoques propios del estilo de OpenXava.
-Interfaz mobile-first (ADR-0001): revisar cada cambio en el móvil (360 px).
+Identidad visual «Verde energía» (estándar 08-identidad-visual.md).
+Interfaz mobile-first (ADR-0001 y ADR-0002): revisar cada cambio en el móvil.
+
+1. Tokens de la identidad: los únicos colores que se usan. Nada de colores sueltos.
+2. Variables de OpenXava apuntando a esos tokens: así se cambia el tema sin tocar su código.
+3. Retoques puntuales que las variables no cubren.
 */
+
+/* ===== 0. Fuente de títulos =====
+   Montserrat 500 y 700 (subconjunto latino, incluye tildes y ñ), servida desde la propia aplicación.
+   Ficheros de @fontsource/montserrat 5.3.1, licencia SIL OFL 1.1 (xava/fonts/OFL.txt).
+   Van en xava/fonts y no en xava/style: OpenXava sirve xava/style con su CSSServlet, que solo entrega .css. */
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/montserrat-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/montserrat-latin-700-normal.woff2') format('woff2');
+}
+
+/* ===== 1. Tokens de la identidad ===== */
+:root {
+    /* Marca */
+    --ct-verde: #22C55E;
+    --ct-verde-accion: #15803D;
+    --ct-verde-accion-hover: #166534;
+    --ct-bosque: #052E1B;
+    --ct-menta: #ECFDF3;
+    /* Neutros */
+    --ct-texto: #111827;
+    --ct-acero: #4B5563;
+    --ct-gris-suave: #9CA3AF;
+    --ct-borde-campo: #D1D5DB;
+    --ct-borde: #E5E7EB;
+    --ct-fondo: #F9FAFB;
+    --ct-blanco: #FFFFFF;
+    /* Estados */
+    --ct-ok-texto: #14532D;    --ct-ok-fondo: #ECFDF3;    --ct-ok-borde: #BBF7D0;
+    --ct-aviso-texto: #9A3412; --ct-aviso-fondo: #FFF7ED; --ct-aviso-borde: #FED7AA;
+    --ct-error-texto: #B91C1C; --ct-error-fondo: #FEF2F2; --ct-error-borde: #FECACA;
+    --ct-info-texto: #1D4ED8;  --ct-info-fondo: #EFF6FF;  --ct-info-borde: #BFDBFE;
+    /* Formas */
+    --ct-radio: 8px;
+    --ct-radio-tarjeta: 12px;
+    --ct-radio-dialogo: 16px;
+    /* Tipografía */
+    --ct-fuente-titulos: 'Montserrat', system-ui, sans-serif;
+    --ct-fuente-texto: 'Inter', system-ui, sans-serif;
+}
+
+/* ===== 2. Variables de OpenXava ===== */
+:root {
+    /* Marca */
+    --accent-color: var(--ct-verde-accion);
+    --accent-color-hover: var(--ct-verde-accion-hover);
+    --accent-contrast-color: var(--ct-blanco);
+    --accent-soft: var(--ct-menta);
+
+    /* Base */
+    --my-highlight: var(--ct-verde-accion);
+    --my-lightgray: var(--ct-fondo);
+    --my-gray: var(--ct-acero);
+    --my-black: var(--ct-texto);
+    --background: var(--ct-fondo);
+    --color: var(--ct-texto);
+    --font-family: var(--ct-fuente-texto);
+
+    /* Menú de módulos */
+    --modules-list-color: var(--ct-acero);
+    --modules-list-background: var(--ct-blanco);
+    --modules-list-selected-color: var(--ct-bosque);
+    --modules-list-selected-background: var(--ct-menta);
+    --application-name-color: var(--ct-bosque);
+
+    /* Cabecera del módulo (barra superior): verde bosque con texto blanco.
+       La pestaña del módulo abierto va en blanco con texto bosque. */
+    --module-header-background: var(--ct-bosque);
+    --module-header-color: var(--ct-blanco);
+    --module-header-link-color: var(--ct-blanco);
+    --module-header-icon-color: var(--ct-blanco);
+    --module-header-link-hover-color: var(--ct-verde);
+    --module-header-tab-hover-background: color-mix(in srgb, var(--ct-blanco) 12%, transparent);
+    --module-header-close-hover-background: color-mix(in srgb, var(--ct-blanco) 20%, transparent);
+    --module-header-selected-background: var(--ct-blanco);
+    --module-header-selected-color: var(--ct-bosque);
+    --button-bar-background: var(--ct-blanco);
+
+    /* Marcos, tarjetas y tablas */
+    --frame-background: var(--ct-fondo);
+    --frame-border: var(--ct-borde);
+    --card-background: var(--ct-blanco);
+    --list-background: var(--ct-blanco);
+    --selected-row-background: var(--ct-menta);
+
+    /* Acciones y enlaces */
+    --action-color: var(--ct-acero);
+    --action-hover-color: var(--ct-verde-accion);
+    --action-hover-background: var(--ct-menta);
+    --default-action-button-background: var(--ct-verde-accion);
+    --default-action-button-hover-background: var(--ct-verde-accion-hover);
+
+    /* Campos: el foco en verde energía */
+    --label-color: var(--ct-acero);
+    --input-border: var(--ct-borde-campo);
+    --input-hover-border: var(--ct-gris-suave);
+    --input-focus-border: var(--ct-verde);
+    --input-color: var(--ct-texto);
+    --placeholder-color: var(--ct-gris-suave);
+    --error-editor-border: var(--ct-error-texto);
+    --focus-ring-color: color-mix(in srgb, var(--ct-verde) 25%, transparent);
+    --calendar-selected-day: var(--ct-verde-accion);
+
+    /* Pestañas de secciones: subrayado verde energía */
+    --active-section-tab-color: var(--ct-bosque);
+    --active-section-tab-bottom-color: var(--ct-verde);
+
+    /* Mensajes con los colores de estado */
+    --messages-background: var(--ct-ok-fondo);
+    --messages-border: var(--ct-ok-borde);
+    --messages-color: var(--ct-ok-texto);
+    --messages-accent: var(--ct-ok-texto);
+    --warnings-background: var(--ct-aviso-fondo);
+    --warnings-border: var(--ct-aviso-borde);
+    --warnings-color: var(--ct-aviso-texto);
+    --warnings-accent: var(--ct-aviso-texto);
+    --errors-background: var(--ct-error-fondo);
+    --errors-border: var(--ct-error-borde);
+    --errors-color: var(--ct-error-texto);
+    --errors-accent: var(--ct-error-texto);
+    --infos-background: var(--ct-info-fondo);
+    --infos-border: var(--ct-info-borde);
+    --infos-color: var(--ct-info-texto);
+    --infos-accent: var(--ct-info-texto);
+
+    /* Formas */
+    --radius-md: var(--ct-radio);
+    --radius-lg: var(--ct-radio-tarjeta);
+
+    /* Página de bienvenida e inicio de sesión: sin degradado */
+    --welcome-background: var(--ct-fondo);
+}
+
+/* ===== 3. Retoques ===== */
+
+/* Sin pestañas de módulos en la barra superior (estándar 08, apartado 6):
+   no se muestran los nombres de las clases. Se navega con el menú lateral. */
+#module_header_left .module-header-tab {
+    display: none;
+}
+
+/* Nombre de la aplicación en la barra superior, sin los dos puntos.
+   OpenXava escribe "Control Training :" en el JSP (detrás iba el nombre del módulo).
+   Se oculta ese texto (font-size 0) y se vuelve a pintar el nombre sin los dos puntos.
+   El nombre va aquí: al reutilizar este CSS en otra aplicación, cambiarlo. */
+#module_extended_title {
+    font-size: 0;
+}
+#module_extended_title::before {
+    content: "Control Training";
+    font-family: var(--ct-fuente-titulos);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Títulos en la fuente de títulos */
+#application_title, #sign_in_brand, h1, h2 {
+    font-family: var(--ct-fuente-titulos);
+    font-weight: 700;
+    color: var(--ct-bosque);
+}

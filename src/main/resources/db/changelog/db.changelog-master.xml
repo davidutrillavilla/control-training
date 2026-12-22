@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Cambios del esquema de base de datos de Control Training (ADR-0003).
+    Spring Boot lo ejecuta con Liquibase al arrancar la aplicación.
+
+    Normas:
+    - Cada cambio va en un fichero nuevo de changes/ con número correlativo (002-..., 003-...).
+    - Un changeSet ya aplicado NUNCA se modifica: para corregirlo se añade otro.
+    - Las tablas van en el esquema dutrilla_training (schemaName en cada cambio).
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <include file="changes/001-entrenamiento.xml" relativeToChangelogFile="true"/>
+
+</databaseChangeLog>

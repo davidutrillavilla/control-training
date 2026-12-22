@@ -21,7 +21,7 @@
 		<!-- Mismas versiones que gestiona Spring Boot 4.1.2, el que trae OpenXava 8.0.2 -->
 		<lombok.version>1.18.48</lombok.version>
 		<postgresql.version>42.7.14</postgresql.version>
-		<flyway.version>12.4.0</flyway.version>
+		<spring-boot.version>4.1.2</spring-boot.version>
 		<!-- Librería común para OpenXava 8 (proyecto maven\LibreriaGeneral_2.0, instalada con mvn install) -->
 		<libreria-general.version>3.0</libreria-general.version>
 	</properties>
@@ -55,16 +55,12 @@
 			<version>${postgresql.version}</version>
 		</dependency>
 
-		<!-- Flyway: migraciones en src/main/resources/db/migration (estándar 03 · Datos) -->
+		<!-- Liquibase: construye las tablas al arrancar (db/changelog, ADR-0003).
+		     El módulo de Spring Boot lo ejecuta solo y trae liquibase-core 5.0.4 -->
 		<dependency>
-			<groupId>org.flywaydb</groupId>
-			<artifactId>flyway-core</artifactId>
-			<version>${flyway.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.flywaydb</groupId>
-			<artifactId>flyway-database-postgresql</artifactId>
-			<version>${flyway.version}</version>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-liquibase</artifactId>
+			<version>${spring-boot.version}</version>
 		</dependency>
 	</dependencies>
 
@@ -144,7 +140,7 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
-				<version>4.1.2</version>
+				<version>${spring-boot.version}</version>
 				<executions>
 					<execution>
 						<goals>
