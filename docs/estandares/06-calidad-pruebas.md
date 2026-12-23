@@ -21,7 +21,7 @@ Gestión 400 está certificada en ISO 9001 e ISO 33000 (evaluación de procesos)
 | Unitarias | JUnit + AssertJ | Clases `util` y lógica de servicios que no accede a datos | Cobertura ≥ 80 % en `util` |
 | Integración | JUnit + Testcontainers | Servicios con sus DAO contra la base de datos real, migraciones Flyway, API REST, integraciones simuladas | Todos los métodos públicos de los servicios; cobertura ≥ 80 % en `service` y `dao` |
 | Módulos OpenXava | `ModuleTestBase` de OpenXava | Altas, búsquedas, validaciones y acciones de cada módulo | Un test por módulo como mínimo |
-| Arquitectura | ArchUnit | Reglas del [flujo de una acción](03-arquitectura.md#flujo-de-una-acción): toda acción extiende `OXServiceAction`; `actions` y `api` solo usan `dto` y `service`; solo los servicios usan `dao` y `util`; los paquetes `dao` y `util` solo contienen `enum` con una constante `INSTANCE` y sin campos mutables; ninguna clase de `model` usa `@Formula` | Siempre en CI |
+| Arquitectura | ArchUnit | Reglas del [flujo de una acción](03-arquitectura.md#flujo-de-una-acción): toda acción extiende `OXServiceAction`; `acciones` y `api` solo usan `dto` y `service`; solo los servicios usan `dao` y `util`; los paquetes `dao` y `util` solo contienen `enum` con una constante `INSTANCE` y sin campos mutables; ninguna clase de `modelo` usa `@Formula` | Siempre en CI |
 | Extremo a extremo | Playwright | Flujos críticos completos en el navegador | Los 10–20 flujos más usados |
 | Accesibilidad | axe (con Playwright) | WCAG 2.1 AA | Sin errores críticos |
 | Rendimiento | Gatling o k6 | Pantallas y procesos con más carga | Antes de cada versión mayor |

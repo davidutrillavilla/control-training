@@ -1,4 +1,4 @@
-package org.dutrilla.controltraining.cuerpo.model;
+package org.dutrilla.controltraining.cuerpo.modelo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

@@ -1,4 +1,4 @@
-package org.dutrilla.controltraining.cuerpo.model;
+package org.dutrilla.controltraining.cuerpo.modelo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -7,7 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
-import org.dutrilla.controltraining.entrenamiento.validators.FechaUnicaValidator;
+import org.dutrilla.controltraining.entrenamiento.validadores.FechaUnicaValidator;
 import org.openxava.annotations.DefaultValueCalculator;
 import org.openxava.annotations.EntityValidator;
 import org.openxava.annotations.PropertyValue;

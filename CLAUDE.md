@@ -23,7 +23,7 @@ Por **módulos de dominio**, como pide el [estándar 03](docs/estandares/03-arqu
 - `org.dutrilla.controltraining`:
   - `shared/`: configuración común.
   - `run/`: arranque con el servidor embebido.
-  - `entrenamiento/` y `cuerpo/`: los módulos. Cada uno tiene `model`, `actions`, `dto`, `service`, `dao`, `util`, `calculators` y `validators`. `api` e `integration` se añadirán si hacen falta.
+  - `entrenamiento/` y `cuerpo/`: los módulos. Cada uno tiene `modelo`, `acciones`, `dto`, `service`, `dao`, `util`, `calculadores` y `validadores`. `api` e `integration` se añadirán si hacen falta.
 - **Librería común: dependencia `com.dutrilla:LibreriaGeneral:3.0`**, paquete **`com.libreriaGeneral`**. El proyecto no lleva copia propia, a diferencia de GestHogarOX_2.0.
   - Contiene `OXServiceAction`, `UtilDao`, `ViewUtil`, etc.
   - El código fuente está en `C:\Users\David\maven\LibreriaGeneral_2.0`. Los cambios se hacen allí, se instalan con `mvn install` y luego se recompila control-training.

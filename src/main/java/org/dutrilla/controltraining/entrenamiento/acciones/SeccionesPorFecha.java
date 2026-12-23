@@ -1,12 +1,12 @@
-package org.dutrilla.controltraining.entrenamiento.actions;
+package org.dutrilla.controltraining.entrenamiento.acciones;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.dutrilla.controltraining.entrenamiento.model.Cardio;
-import org.dutrilla.controltraining.entrenamiento.model.Inferior;
-import org.dutrilla.controltraining.entrenamiento.model.Superior;
+import org.dutrilla.controltraining.entrenamiento.modelo.Cardio;
+import org.dutrilla.controltraining.entrenamiento.modelo.Inferior;
+import org.dutrilla.controltraining.entrenamiento.modelo.Superior;
 import org.openxava.jpa.XPersistence;
 import org.openxava.view.View;
 

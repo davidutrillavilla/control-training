@@ -42,14 +42,14 @@ OpenXava genera la interfaz de usuario (listados, fichas, filtros, acciones) a p
 es.gestion400.<aplicacion>
 ├── shared/                     Configuración común de la aplicación
 ├── <modulo>/
-│   ├── model/                  Entidades JPA con anotaciones de OpenXava
-│   ├── actions/                Acciones de OpenXava: extienden OXServiceAction<Dto>, sin lógica de negocio
+│   ├── modelo/                 Entidades JPA con anotaciones de OpenXava
+│   ├── acciones/               Acciones de OpenXava: extienden OXServiceAction<Dto>, sin lógica de negocio
 │   ├── dto/                    Objetos de transferencia entre acciones / API y servicios
 │   ├── service/                Servicios: toda la lógica de negocio y los procesos
 │   ├── dao/                    Acceso a datos (consultas y persistencia) usado por los servicios
 │   ├── util/                   Utilidades del módulo sin estado (cálculos auxiliares, formatos, conversiones)
-│   ├── calculators/            Calculadores de OpenXava para valores por defecto
-│   ├── validators/             Validadores propios del módulo
+│   ├── calculadores/           Calculadores de OpenXava para valores por defecto
+│   ├── validadores/            Validadores propios del módulo
 │   ├── api/                    Recursos REST del módulo
 │   └── integration/            Clientes de servicios externos (AGE, bancos…)
 src/main/resources/
@@ -83,15 +83,15 @@ Todas las acciones siguen el mismo flujo. **Obligatorio.**
 
 | Dónde | Qué va | Qué no va |
 |---|---|---|
-| **Entidad** (`model`) | Datos, relaciones, validaciones de formato de un solo registro, anotaciones de vista | Reglas de negocio, consultas, llamadas a servicios externos, **propiedades calculadas con `@Formula`** |
-| **Acción** (`actions`) | Extender `OXServiceAction<Dto>`; en `setUp()` pasar datos de la vista al DTO; llamar al servicio; mostrar el resultado | Cualquier lógica de negocio, acceso a DAO, consultas JPA, integraciones |
+| **Entidad** (`modelo`) | Datos, relaciones, validaciones de formato de un solo registro, anotaciones de vista | Reglas de negocio, consultas, llamadas a servicios externos, **propiedades calculadas con `@Formula`** |
+| **Acción** (`acciones`) | Extender `OXServiceAction<Dto>`; en `setUp()` pasar datos de la vista al DTO; llamar al servicio; mostrar el resultado | Cualquier lógica de negocio, acceso a DAO, consultas JPA, integraciones |
 | **DTO** (`dto`) | Datos de entrada y salida de una operación, sin comportamiento; construidos con `@SuperBuilder` o, si no es posible, con constructor tradicional | Lógica, referencias a la vista de OpenXava |
 | **Servicio** (`service`) | Toda la lógica de negocio: reglas, cálculos regulados, procesos, transacciones, permisos, auditoría | Código de interfaz o dependencias de la vista de OpenXava |
 | **DAO** (`dao`) | `enum` con instancia única `INSTANCE`: consultas y persistencia (JPA/JPQL, SQL nativo aislado) | Reglas de negocio, estado |
 | **Util** (`util`) | `enum` con instancia única `INSTANCE`: funciones de apoyo reutilizables por los servicios | Acceso a datos, estado, reglas que dependan del contexto |
 | **Recurso REST** (`api`) | Convertir el JSON al mismo DTO y llamar al mismo servicio | Reglas de negocio, entidades JPA expuestas tal cual |
 
-**Dependencias permitidas:** `actions` → `dto`, `service` · `api` → `dto`, `service` · `service` → `dto`, `dao`, `util`, `integration`, `model` · `dao` → `model`. Ninguna otra.
+**Dependencias permitidas:** `acciones` → `dto`, `service` · `api` → `dto`, `service` · `service` → `dto`, `dao`, `util`, `integration`, `modelo` · `dao` → `modelo`. Ninguna otra.
 
 Así, la misma operación se ejecuta igual desde la pantalla y desde la API, y los servicios se pueden probar sin la interfaz. Las reglas se comprueban con tests de ArchUnit (ver [06](06-calidad-pruebas.md#pirámide-de-pruebas)).
 
@@ -123,7 +123,7 @@ AnularReciboDto dto = AnularReciboDto.builder()
 
 ### Sin propiedades calculadas `@Formula` en el modelo
 
-En las clases de `model` **nunca** se usan propiedades calculadas anotadas con `@Formula`. **Obligatorio.**
+En las clases de `modelo` **nunca** se usan propiedades calculadas anotadas con `@Formula`. **Obligatorio.**
 
 **Por qué:** `@Formula` mete SQL dentro de la entidad. Ese SQL se ejecuta en cada carga del registro (también en listados), queda fuera de los servicios y los DAO, depende del motor de base de datos (PostgreSQL o Db2) y no se puede probar ni auditar como el resto de la lógica.
 
@@ -169,7 +169,7 @@ Reglas:
 La firma exacta de `OXServiceAction` la define la librería común; el ejemplo solo muestra el reparto de responsabilidades.
 
 ```java
-// actions/AnularReciboAction.java: sin lógica de negocio
+// acciones/AnularReciboAction.java: sin lógica de negocio
 public class AnularReciboAction extends OXServiceAction<AnularReciboDto> {
 
     @Override

@@ -1,10 +1,10 @@
-package org.dutrilla.controltraining.entrenamiento.model;
+package org.dutrilla.controltraining.entrenamiento.modelo;
 
 import java.time.LocalDate;
 
 import jakarta.persistence.ManyToOne;
 
-import org.dutrilla.controltraining.entrenamiento.actions.CargarSeccionesPorFechaAction;
+import org.dutrilla.controltraining.entrenamiento.acciones.CargarSeccionesPorFechaAction;
 import org.openxava.annotations.OnChange;
 import org.openxava.annotations.ReadOnly;
 import org.openxava.annotations.ReferenceView;

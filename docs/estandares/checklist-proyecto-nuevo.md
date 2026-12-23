@@ -16,7 +16,7 @@ Pasos para arrancar una aplicación de gestión web siguiendo el estándar comú
 - [ ] Repositorio creado a partir de la plantilla corporativa de OpenXava, con `main` protegida.
 - [ ] `README.md` y `CLAUDE.md` completados (el `CLAUDE.md` enlaza a este estándar).
 - [ ] Dependencia de `g400-core` en la versión vigente (tema visual, seguridad, multi-entidad).
-- [ ] Estructura de módulos y paquetes (`model`, `service`, `actions`, `api`…) creada; tests de ArchUnit activos.
+- [ ] Estructura de módulos y paquetes (`modelo`, `service`, `acciones`, `api`…) creada; tests de ArchUnit activos.
 - [ ] Docker Compose para desarrollo local (PostgreSQL y Keycloak).
 - [ ] Generación automática del esquema desactivada fuera de local; primera migración Flyway con las tablas comunes.
 - [ ] Build que genera el WAR y la imagen Docker.

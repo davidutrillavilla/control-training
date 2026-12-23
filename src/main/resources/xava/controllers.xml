@@ -16,7 +16,7 @@ https://github.com/openxava/openxava/blob/master/openxava/src/main/resources/xav
 	-->
 	<controller name="ConsultaDia">
 		<action name="iniciar" on-init="true" hidden="true"
-			class="org.dutrilla.controltraining.entrenamiento.actions.IniciarConsultaDiaAction"/>
+			class="org.dutrilla.controltraining.entrenamiento.acciones.IniciarConsultaDiaAction"/>
 	</controller>
 
 </controllers>

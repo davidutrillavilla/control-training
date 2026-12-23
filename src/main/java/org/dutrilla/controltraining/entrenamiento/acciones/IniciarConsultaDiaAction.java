@@ -1,4 +1,4 @@
-package org.dutrilla.controltraining.entrenamiento.actions;
+package org.dutrilla.controltraining.entrenamiento.acciones;
 
 import java.time.LocalDate;
 

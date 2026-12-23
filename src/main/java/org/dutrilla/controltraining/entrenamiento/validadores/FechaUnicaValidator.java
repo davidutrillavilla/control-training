@@ -1,4 +1,4 @@
-package org.dutrilla.controltraining.entrenamiento.validators;
+package org.dutrilla.controltraining.entrenamiento.validadores;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
