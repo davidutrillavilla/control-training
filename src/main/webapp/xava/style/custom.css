@@ -156,6 +156,25 @@ Interfaz mobile-first (ADR-0001 y ADR-0002): revisar cada cambio en el móvil.
     display: none;
 }
 
+/* Orden del menú lateral: OpenXava lo ordena siempre por orden alfabético y no tiene
+   opción para cambiarlo. Los enlaces se ponen en columna flexible y se adelantan los
+   que van primero (order negativo) y se atrasan los que van al final (order positivo).
+   El resto sigue en orden alfabético. */
+#modules_list_core {
+    display: flex;
+    flex-direction: column;
+}
+#modules_list_core > a[href*="/m/DiaEntrenamiento?"] {
+    order: -1;
+}
+/* Al final: Estado físico y, el último, Tablero de mando */
+#modules_list_core > a[href*="/m/EstadoFisico?"] {
+    order: 1;
+}
+#modules_list_core > a[href*="/m/TableroMando?"] {
+    order: 2;
+}
+
 /* Nombre de la aplicación en la barra superior, sin los dos puntos.
    OpenXava escribe "Control Training :" en el JSP (detrás iba el nombre del módulo).
    Se oculta ese texto (font-size 0) y se vuelve a pintar el nombre sin los dos puntos.
@@ -170,9 +189,223 @@ Interfaz mobile-first (ADR-0001 y ADR-0002): revisar cada cambio en el móvil.
     font-weight: 700;
 }
 
+/* ----- Pantalla de inicio de sesión -----
+   Móvil: banda verde bosque arriba (con borde curvo) con logotipo, nombre y lema;
+   la tarjeta blanca monta sobre la banda.
+   Escritorio (900px o más): pantalla partida, marca a la izquierda y tarjeta a la derecha.
+   Todo con CSS: el JSP de OpenXava no se toca. */
+body:has(#sign_in_box) {
+    min-height: 100vh;
+    background: var(--ct-fondo);
+}
+body:has(#sign_in_box) #main {
+    min-height: 100vh;
+}
+body:has(#sign_in_box) .module-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+/* Pie con el copyright */
+body:has(#sign_in_box)::after {
+    content: "© 2026 Control Training";
+    position: fixed;
+    right: 0;
+    bottom: 16px;
+    left: 0;
+    color: var(--ct-gris-suave);
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Marca: fondo verde bosque con dos halos de verde energía como decoración */
+#sign_in_brand {
+    margin: 0;
+    padding: clamp(40px, 9vh, 80px) 24px 88px;
+    border-radius: 0 0 50% 50% / 0 0 32px 32px;
+    background:
+        radial-gradient(circle at 12% 18%, rgba(34, 197, 94, .22) 0, transparent 38%),
+        radial-gradient(circle at 92% 85%, rgba(34, 197, 94, .16) 0, transparent 42%),
+        var(--ct-bosque);
+    color: var(--ct-blanco);
+    font-family: var(--ct-fuente-titulos);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    animation: none;
+}
+#sign_in_brand::before {
+    content: "\F05F6"; /* mdi-heart-pulse */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: var(--ct-verde);
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, .18);
+    color: var(--ct-bosque);
+    font-family: 'Material Design Icons';
+    font-size: 38px;
+    font-weight: normal;
+}
+#sign_in_brand::after {
+    content: "Tus entrenamientos y tu progreso, bajo control";
+    display: block;
+    max-width: 380px;
+    margin: 10px auto 0;
+    color: color-mix(in srgb, var(--ct-blanco) 78%, var(--ct-bosque));
+    font-family: var(--ct-fuente-texto);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Tarjeta */
+#sign_in_box {
+    position: relative;
+    max-width: 400px;
+    margin: -56px auto 64px;
+    padding: 32px 28px 28px;
+    border: none;
+    border-radius: var(--ct-radio-dialogo);
+    box-shadow: 0 1px 2px rgba(5, 46, 27, .06), 0 16px 40px rgba(5, 46, 27, .14);
+    animation: ct-entrada .35s ease-out;
+}
+/* Cabecera de la tarjeta: título y subtítulo */
+#sign_in_box::before {
+    content: "Inicia sesión";
+    display: block;
+    color: var(--ct-texto);
+    font-family: var(--ct-fuente-titulos);
+    font-size: 22px;
+    font-weight: 700;
+}
+#ox_ControlTraining_SignIn__core::before {
+    content: "Entra con tu usuario para registrar tu entrenamiento";
+    display: block;
+    margin: 4px 0 24px;
+    color: var(--ct-acero);
+    font-size: 14px;
+    line-height: 1.4;
+}
+#sign_in_box .ox-label {
+    color: var(--ct-texto);
+    font-size: 13px;
+    font-weight: 500;
+}
+/* Campos con icono (usuario y candado) dentro */
+#sign_in_box input[type="text"],
+#sign_in_box input[type="password"] {
+    height: 48px;
+    padding: 0 14px 0 44px;
+    border: 1px solid var(--ct-borde-campo);
+    border-radius: var(--ct-radio);
+    background: var(--ct-blanco) no-repeat 14px center / 20px 20px;
+    font-size: 15px;
+    transition: border-color .15s, box-shadow .15s;
+}
+#sign_in_box #ox_ControlTraining_SignIn__user {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239CA3AF'%3E%3Cpath d='M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4'/%3E%3C/svg%3E");
+}
+#sign_in_box #ox_ControlTraining_SignIn__password {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%239CA3AF'%3E%3Cpath d='M12 17a2 2 0 0 0 2-2 2 2 0 0 0-2-2 2 2 0 0 0-2 2 2 2 0 0 0 2 2m6-9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3'/%3E%3C/svg%3E");
+}
+#sign_in_box input[type="text"]:focus,
+#sign_in_box input[type="password"]:focus {
+    border-color: var(--ct-verde);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .2);
+    outline: none;
+}
+/* El autorrelleno del navegador pinta los campos de azul: se dejan blancos */
+#sign_in_box input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--ct-blanco) inset;
+    -webkit-text-fill-color: var(--ct-texto);
+}
+/* Botón Entrar */
+#sign_in_box .ox-bottom-buttons input[type="button"] {
+    height: 50px;
+    margin-top: 8px;
+    border-radius: var(--ct-radio);
+    box-shadow: 0 6px 16px rgba(21, 128, 61, .28);
+    font-family: var(--ct-fuente-titulos);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    transition: background .15s, transform .1s, box-shadow .15s;
+}
+#sign_in_box .ox-bottom-buttons input[type="button"]:hover {
+    box-shadow: 0 8px 20px rgba(21, 128, 61, .34);
+}
+#sign_in_box .ox-bottom-buttons input[type="button"]:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 8px rgba(21, 128, 61, .28);
+}
+@keyframes ct-entrada {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Escritorio: pantalla partida */
+@media (min-width: 900px) {
+    body:has(#sign_in_box) .module-wrapper {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        align-items: center;
+    }
+    #sign_in_brand {
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px;
+        border-radius: 0;
+        font-size: 40px;
+    }
+    #sign_in_brand::before {
+        width: 80px;
+        height: 80px;
+        border-radius: 22px;
+        font-size: 48px;
+    }
+    #sign_in_brand::after {
+        font-size: 17px;
+    }
+    #sign_in_box {
+        margin: 0 auto;
+        width: calc(100% - 64px);
+    }
+    body:has(#sign_in_box)::after {
+        left: 45%;
+    }
+}
+
 /* Títulos en la fuente de títulos */
-#application_title, #sign_in_brand, h1, h2 {
+#application_title, h1, h2 {
     font-family: var(--ct-fuente-titulos);
     font-weight: 700;
     color: var(--ct-bosque);
+}
+
+/* ----- Campos en fila: Día de entrenamiento, Cardio, Superior e Inferior -----
+   Las vistas ponen los campos en fila. OpenXava no deja saltar de línea esa fila y en
+   pantallas estrechas aparece barra horizontal: aquí los campos bajan a la línea
+   siguiente cuando no caben (mobile-first, ADR-0001). */
+#ox_ControlTraining_DiaEntrenamiento__view .ox-frame-content > .ox-layout-detail,
+#ox_ControlTraining_Cardio__view > .ox-layout-detail,
+#ox_ControlTraining_Superior__view > .ox-layout-detail,
+#ox_ControlTraining_Inferior__view > .ox-layout-detail,
+#ox_ControlTraining_EstadoFisico__view > .ox-layout-detail {
+    display: block;
+    white-space: normal;
+}
+
+/* Día de entrenamiento es una consulta (no se graba): sin botones inferiores.
+   OpenXava pondría ahí la primera acción que tuviera el módulo. */
+#ox_ControlTraining_DiaEntrenamiento__bottom_buttons {
+    display: none;
 }

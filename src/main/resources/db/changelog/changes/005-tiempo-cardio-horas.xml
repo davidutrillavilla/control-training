@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    estado_fisico.tiempo_cardio pasa de hora (TIME, 00:30) a horas con dos decimales
+    (NUMERIC(4,2), 0.50). Los valores ya grabados se convierten: 00:30 pasa a 0.50 y 01:15 a 1.25.
+
+    Se hace con una columna nueva, para que sirva igual en PostgreSQL y en la base de pruebas:
+    se crea tiempo_cardio_horas, se rellena desde tiempo_cardio, se borra la vieja y se renombra.
+    Si tiempo_cardio ya no es de tipo hora, el cambio se marca como aplicado (MARK_RAN).
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="005-01-tiempo-cardio-en-horas" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE UPPER(table_schema) = 'DUTRILLA_TRAINING' AND UPPER(table_name) = 'ESTADO_FISICO'
+                AND UPPER(column_name) = 'TIEMPO_CARDIO' AND UPPER(data_type) LIKE 'TIME%'
+            </sqlCheck>
+        </preConditions>
+        <addColumn schemaName="dutrilla_training" tableName="estado_fisico">
+            <column name="tiempo_cardio_horas" type="NUMERIC(4,2)"/>
+        </addColumn>
+        <sql>
+            UPDATE dutrilla_training.estado_fisico
+            SET tiempo_cardio_horas = ROUND(EXTRACT(HOUR FROM tiempo_cardio)
+                + CAST(EXTRACT(MINUTE FROM tiempo_cardio) AS NUMERIC(10,4)) / 60, 2)
+            WHERE tiempo_cardio IS NOT NULL
+        </sql>
+        <dropColumn schemaName="dutrilla_training" tableName="estado_fisico" columnName="tiempo_cardio"/>
+        <renameColumn schemaName="dutrilla_training" tableName="estado_fisico"
+                      oldColumnName="tiempo_cardio_horas" newColumnName="tiempo_cardio" columnDataType="NUMERIC(4,2)"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -10,4 +10,13 @@ https://github.com/openxava/openxava/blob/master/openxava/src/main/resources/xav
 
 <controllers>
 
+	<!--
+	Consulta de Día de entrenamiento (módulo DiaEntrenamiento en application.xml): sin lista,
+	sin grabar y sin borrar. Al abrir pone la fecha de hoy y carga sus secciones.
+	-->
+	<controller name="ConsultaDia">
+		<action name="iniciar" on-init="true" hidden="true"
+			class="org.dutrilla.controltraining.entrenamiento.actions.IniciarConsultaDiaAction"/>
+	</controller>
+
 </controllers>

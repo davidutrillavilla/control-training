@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Día de entrenamiento pasa a ser una consulta sin tabla (clase transitoria DiaEntrenamiento):
+    se borra la tabla dia_entrenamiento con sus filas y sus claves ajenas hacia cardio,
+    superior e inferior. Los datos de esas tres tablas no se tocan.
+
+    Si la tabla ya no existe, el cambio se marca como aplicado (MARK_RAN).
+    El cambio 001-05 que la creaba no se modifica (regla del changelog): en una base nueva
+    se crea y este cambio la borra a continuación.
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="003-01-borrar-dia-entrenamiento" author="david">
+        <preConditions onFail="MARK_RAN">
+            <tableExists schemaName="dutrilla_training" tableName="dia_entrenamiento"/>
+        </preConditions>
+        <dropTable schemaName="dutrilla_training" tableName="dia_entrenamiento" cascadeConstraints="true"/>
+    </changeSet>
+
+</databaseChangeLog>

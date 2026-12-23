@@ -7,9 +7,31 @@
 	<!--
 	Cada entidad tiene un módulo por defecto con estos controladores.
 	Los módulos propios se añaden debajo con <module>.
+	El orden del menú lateral no sale de aquí (OpenXava lo ordena alfabéticamente):
+	se cambia en xava/style/custom.css.
 	-->
 	<default-module>
 		<controller name="Typical"/>
 	</default-module>
+
+	<!--
+	Día de entrenamiento: consulta pura (clase transitoria, sin tabla). Solo ficha,
+	sin lista (mode-controller Void) y sin acciones de grabar o borrar.
+	-->
+	<module name="DiaEntrenamiento">
+		<model name="DiaEntrenamiento"/>
+		<controller name="ConsultaDia"/>
+		<mode-controller name="Void"/>
+	</module>
+
+	<!--
+	Tablero de mando: gráficos de la evolución del estado físico (clase transitoria, sin tabla).
+	Solo ficha, sin lista y sin acciones.
+	-->
+	<module name="TableroMando">
+		<model name="TableroMando"/>
+		<controller name="Void"/>
+		<mode-controller name="Void"/>
+	</module>
 
 </application>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    cardio: marcha, correr, bici y eliptica pasan de hora (TIME, 00:30) a horas con dos decimales
+    (NUMERIC(4,2), 0.50). Los valores ya grabados se convierten: 00:30 pasa a 0.50 y 01:15 a 1.25.
+
+    Igual que el cambio 005: columna nueva, se rellena, se borra la vieja y se renombra.
+    Un cambio por columna; si la columna ya no es de tipo hora, se marca como aplicado (MARK_RAN).
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="006-01-marcha-en-horas" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE UPPER(table_schema) = 'DUTRILLA_TRAINING' AND UPPER(table_name) = 'CARDIO'
+                AND UPPER(column_name) = 'MARCHA' AND UPPER(data_type) LIKE 'TIME%'
+            </sqlCheck>
+        </preConditions>
+        <addColumn schemaName="dutrilla_training" tableName="cardio">
+            <column name="marcha_horas" type="NUMERIC(4,2)"/>
+        </addColumn>
+        <sql>
+            UPDATE dutrilla_training.cardio
+            SET marcha_horas = ROUND(EXTRACT(HOUR FROM marcha)
+                + CAST(EXTRACT(MINUTE FROM marcha) AS NUMERIC(10,4)) / 60, 2)
+            WHERE marcha IS NOT NULL
+        </sql>
+        <dropColumn schemaName="dutrilla_training" tableName="cardio" columnName="marcha"/>
+        <renameColumn schemaName="dutrilla_training" tableName="cardio"
+                      oldColumnName="marcha_horas" newColumnName="marcha" columnDataType="NUMERIC(4,2)"/>
+    </changeSet>
+
+    <changeSet id="006-02-correr-en-horas" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE UPPER(table_schema) = 'DUTRILLA_TRAINING' AND UPPER(table_name) = 'CARDIO'
+                AND UPPER(column_name) = 'CORRER' AND UPPER(data_type) LIKE 'TIME%'
+            </sqlCheck>
+        </preConditions>
+        <addColumn schemaName="dutrilla_training" tableName="cardio">
+            <column name="correr_horas" type="NUMERIC(4,2)"/>
+        </addColumn>
+        <sql>
+            UPDATE dutrilla_training.cardio
+            SET correr_horas = ROUND(EXTRACT(HOUR FROM correr)
+                + CAST(EXTRACT(MINUTE FROM correr) AS NUMERIC(10,4)) / 60, 2)
+            WHERE correr IS NOT NULL
+        </sql>
+        <dropColumn schemaName="dutrilla_training" tableName="cardio" columnName="correr"/>
+        <renameColumn schemaName="dutrilla_training" tableName="cardio"
+                      oldColumnName="correr_horas" newColumnName="correr" columnDataType="NUMERIC(4,2)"/>
+    </changeSet>
+
+    <changeSet id="006-03-bici-en-horas" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE UPPER(table_schema) = 'DUTRILLA_TRAINING' AND UPPER(table_name) = 'CARDIO'
+                AND UPPER(column_name) = 'BICI' AND UPPER(data_type) LIKE 'TIME%'
+            </sqlCheck>
+        </preConditions>
+        <addColumn schemaName="dutrilla_training" tableName="cardio">
+            <column name="bici_horas" type="NUMERIC(4,2)"/>
+        </addColumn>
+        <sql>
+            UPDATE dutrilla_training.cardio
+            SET bici_horas = ROUND(EXTRACT(HOUR FROM bici)
+                + CAST(EXTRACT(MINUTE FROM bici) AS NUMERIC(10,4)) / 60, 2)
+            WHERE bici IS NOT NULL
+        </sql>
+        <dropColumn schemaName="dutrilla_training" tableName="cardio" columnName="bici"/>
+        <renameColumn schemaName="dutrilla_training" tableName="cardio"
+                      oldColumnName="bici_horas" newColumnName="bici" columnDataType="NUMERIC(4,2)"/>
+    </changeSet>
+
+    <changeSet id="006-04-eliptica-en-horas" author="david">
+        <preConditions onFail="MARK_RAN">
+            <sqlCheck expectedResult="1">
+                SELECT COUNT(*) FROM information_schema.columns
+                WHERE UPPER(table_schema) = 'DUTRILLA_TRAINING' AND UPPER(table_name) = 'CARDIO'
+                AND UPPER(column_name) = 'ELIPTICA' AND UPPER(data_type) LIKE 'TIME%'
+            </sqlCheck>
+        </preConditions>
+        <addColumn schemaName="dutrilla_training" tableName="cardio">
+            <column name="eliptica_horas" type="NUMERIC(4,2)"/>
+        </addColumn>
+        <sql>
+            UPDATE dutrilla_training.cardio
+            SET eliptica_horas = ROUND(EXTRACT(HOUR FROM eliptica)
+                + CAST(EXTRACT(MINUTE FROM eliptica) AS NUMERIC(10,4)) / 60, 2)
+            WHERE eliptica IS NOT NULL
+        </sql>
+        <dropColumn schemaName="dutrilla_training" tableName="cardio" columnName="eliptica"/>
+        <renameColumn schemaName="dutrilla_training" tableName="cardio"
+                      oldColumnName="eliptica_horas" newColumnName="eliptica" columnDataType="NUMERIC(4,2)"/>
+    </changeSet>
+
+</databaseChangeLog>

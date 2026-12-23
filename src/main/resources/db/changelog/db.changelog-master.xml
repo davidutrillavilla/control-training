@@ -17,5 +17,10 @@
                             http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
 
     <include file="changes/001-entrenamiento.xml" relativeToChangelogFile="true"/>
+    <include file="changes/002-fecha-unica.xml" relativeToChangelogFile="true"/>
+    <include file="changes/003-borrar-dia-entrenamiento.xml" relativeToChangelogFile="true"/>
+    <include file="changes/004-estado-fisico.xml" relativeToChangelogFile="true"/>
+    <include file="changes/005-tiempo-cardio-horas.xml" relativeToChangelogFile="true"/>
+    <include file="changes/006-cardio-horas.xml" relativeToChangelogFile="true"/>
 
 </databaseChangeLog>

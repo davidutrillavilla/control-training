@@ -65,3 +65,18 @@ Notas que se van tomando mientras se desarrolla la aplicación (Java + OpenXava 
 - `custom.css` se sirve con `?ox=8.0.2`: el navegador lo guarda en caché y no ve los cambios. Recargar con Ctrl+F5.
 - **Fuentes propias en `xava/fonts/`, no en `xava/style/`.** OpenXava atiende `/xava/style/*` con su `CSSServlet`, que solo entrega `.css`: un `.woff2` ahí sale con 200 pero vacío ("Failed to decode downloaded font"). En `xava/fonts/` las sirve Tomcat con su tipo `font/woff2`.
 - Solo tema claro: `styleCSS=light.css` y `themes=` vacío en `xava.properties` (sin temas desaparece el selector).
+
+### Pasar de la HSQLDB de la plantilla a PostgreSQL
+
+- La plantilla arranca una HSQLDB embebida (`DBServer.start()` en `Application`, puerto 1666, carpeta `data/`). DBeaver conectado a PostgreSQL no ve esas tablas.
+- Para PostgreSQL: URL y driver en `application.properties`, quitar `DBServer.start()`, y usuario y contraseña por variables de entorno (`SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`): Spring Boot las lee solo, sin escribirlas en ningún fichero.
+- Liquibase crea el esquema y las tablas propias; Hibernate (`update`) crea las de OpenXava en el mismo esquema.
+- **Orden del menú lateral:** NaviOX lo ordena siempre por orden alfabético de la etiqueta (`Modules$ModuleComparator`). Declarar los módulos en `application.xml` en otro orden no lo cambia, y `fixModulesOnTopMenu` solo afecta a las pestañas de arriba. Se cambia con CSS: `#modules_list_core { display: flex; flex-direction: column; }` y `order: -1` en el enlace que va primero (`a[href*="/m/DiaEntrenamiento?"]`).
+- La política de seguridad (CSP) de OpenXava bloquea los `<style>` añadidos desde la consola del navegador: para probar CSS hay que cambiar `custom.css` de verdad.
+- **Probar el ancho de móvil:** el modo móvil del navegador envía un user-agent de teléfono y OpenXava responde "solo en XavaPro". Para ver el diseño estrecho, cargar la página en un `<iframe>` de 375 px desde otra página de la propia aplicación (conserva el user-agent de escritorio).
+- En la pantalla de inicio de sesión, `#sign_in_box input[type=...]` gana a una regla con solo `#id`: para cambiar un campo concreto, usar `#sign_in_box #id`.
+- **Filtrar la lupa de una referencia por un valor de la ficha:** `@SearchListCondition("${fecha} = cast(${this.fecha} as LocalDate)")`. OpenXava sustituye `${this.x}` por el valor de la vista; si no es un número lo pone como texto entre comillas (`'2026-12-22'`), y Hibernate 7 no compara una fecha con texto: hay que convertirlo con `cast(... as LocalDate)`.
+- **`@OnChange` no salta con el valor por defecto:** al pulsar "Nuevo", OpenXava pone la fecha de hoy pero no lanza el `@OnChange` de la fecha. Para hacer algo también en ese momento, se sobrescribe la acción `new` en un controlador con el mismo nombre que la entidad (`controllers.xml`, `<extends controller="Typical"/>`), con una clase que extienda `NewAction`.
+- Una referencia con `@ReadOnly` deja de tener lupa y todos sus campos quedan en gris, pero los valores que pone una acción en la vista sí se graban.
+- **Pantalla de consulta sin tabla:** una clase sin `@Entity` (transitoria) con un módulo en `application.xml` que usa `<mode-controller name="Void"/>` (sin lista) y un controlador propio con una acción `on-init="true"`. En una clase transitoria las referencias necesitan `@ManyToOne`, aunque no se cree ninguna tabla; sin ella OpenXava dice que `@ReferenceView` "no es aplicable".
+- Abrir una acción por URL (`?action=...`) justo después de iniciar sesión puede fallar en OpenXava 8.0.2 (`actionsForPermalink` nulo): para probar, pulsar el botón.

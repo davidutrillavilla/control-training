@@ -13,8 +13,8 @@ Aplicación web para controlar los entrenamientos del gimnasio y la evolución d
   - Lombok, PostgreSQL y Liquibase van en las versiones que gestiona Spring Boot.
   - El código fuente va en UTF-8.
 - Compilar: `JAVA_HOME` apuntando a `C:\Users\David\.jdks\openjdk-17.0.2` (no hay `JAVA_HOME` global) y `mvn package`. Arranca desde la clase `org.dutrilla.controltraining.run.Application`. Se abre en http://localhost:8081/ControlTraining (puerto fijado en `application.properties`, porque el 8080 lo ocupa un Apache).
-- Esquema de base de datos: `dutrilla_training` (`hibernate.default_schema` en `persistence.xml`).
-- Modelo de datos: módulo `entrenamiento` con `Cardio`, `Superior`, `Inferior` y `DiaEntrenamiento`. Lo siguiente lo marca David.
+- Base de datos: **PostgreSQL** local (`localhost:5432/postgres`, la misma base que GestHogarOX_2.0), esquema `dutrilla_training`. Usuario y contraseña por las variables de entorno `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` (en la configuración de ejecución de IntelliJ), nunca en el repositorio.
+- Modelo de datos: módulo `entrenamiento` con `Cardio`, `Superior`, `Inferior` (como mucho uno de cada por fecha: `FechaUnicaValidator` y restricción única de Liquibase) y `DiaEntrenamiento`, clase transitoria sin tabla: consulta por fecha que carga solas las secciones de ese día. Módulo `cuerpo` con `EstadoFisico` (peso con un decimal, tiempo de cardio en horas con dos decimales, pesos de ejercicios y abdominales enteros; uno por fecha) y `TableroMando`, clase transitoria con tres gráficos de líneas (`@Chart`) de la evolución de EstadoFisico por fecha. Lo siguiente lo marca David.
 
 ## Estructura
 

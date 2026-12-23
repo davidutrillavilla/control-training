@@ -2,59 +2,51 @@ package org.dutrilla.controltraining.entrenamiento.model;
 
 import java.time.LocalDate;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.ManyToOne;
 
-import org.dutrilla.controltraining.entrenamiento.validators.FechasDiaEntrenamientoValidator;
-import org.openxava.annotations.DefaultValueCalculator;
-import org.openxava.annotations.EntityValidator;
-import org.openxava.annotations.PropertyValue;
+import org.dutrilla.controltraining.entrenamiento.actions.CargarSeccionesPorFechaAction;
+import org.openxava.annotations.OnChange;
+import org.openxava.annotations.ReadOnly;
+import org.openxava.annotations.ReferenceView;
 import org.openxava.annotations.Required;
-import org.openxava.calculators.CurrentLocalDateCalculator;
-import org.openxava.model.Identifiable;
+import org.openxava.annotations.View;
 
 import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Un día de entrenamiento: junta el cardio, el tren superior y el tren inferior de ese día.
+ * Consulta de un día de entrenamiento: se elige una fecha y se ven el cardio, el tren superior
+ * y el tren inferior de ese día.
  *
- * <p>Cada referencia es uno a uno: un día tiene como mucho un registro de cada tipo.
- * Al guardar se comprueba que sus fechas coinciden con la del día
- * ({@link FechasDiaEntrenamientoValidator}).
- * El identificador (UUID oculto) lo pone {@link Identifiable}.
+ * <p>Es una clase transitoria (sin {@code @Entity}): no tiene tabla ni se graba. Los datos se
+ * graban en {@link Cardio}, {@link Superior} e {@link Inferior}, que tienen como mucho un
+ * registro por fecha. Al abrir el módulo se pone la fecha de hoy
+ * ({@code IniciarConsultaDiaAction}) y al cambiarla se cargan las secciones de esa fecha
+ * ({@link CargarSeccionesPorFechaAction}).
  */
-@Entity
-@Table(name = "dia_entrenamiento")
-@EntityValidator(value = FechasDiaEntrenamientoValidator.class, properties = {
-        @PropertyValue(name = "fecha"),
-        @PropertyValue(name = "cardio"),
-        @PropertyValue(name = "superior"),
-        @PropertyValue(name = "inferior")
-})
+// Vista: la fecha sola en la primera fila y debajo una sección por bloque, una bajo otra.
+// Las secciones son de solo lectura.
+@View(members = "fecha; cardio; superior; inferior")
 @Getter
 @Setter
-public class DiaEntrenamiento extends Identifiable {
+public class DiaEntrenamiento {
 
-    /** Día del entrenamiento. Al crear un registro se propone el día de hoy. */
     @Required
-    @DefaultValueCalculator(CurrentLocalDateCalculator.class)
-    @Column(name = "fecha")
+    @OnChange(CargarSeccionesPorFechaAction.class)
     private LocalDate fecha;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cardio_id")
+    @ManyToOne // en una clase transitoria OpenXava solo ve la referencia con esta anotación
+    @ReferenceView("EnDia")
+    @ReadOnly
     private Cardio cardio;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "superior_id")
+    @ManyToOne // en una clase transitoria OpenXava solo ve la referencia con esta anotación
+    @ReferenceView("EnDia")
+    @ReadOnly
     private Superior superior;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "inferior_id")
+    @ManyToOne // en una clase transitoria OpenXava solo ve la referencia con esta anotación
+    @ReferenceView("EnDia")
+    @ReadOnly
     private Inferior inferior;
 }

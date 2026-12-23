@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Una sola fila por fecha en cardio, superior e inferior: cada día de entrenamiento
+    carga, como mucho, un registro de cada tipo. En la aplicación lo avisa FechaUnicaValidator.
+
+    Si ya hubiera fechas repetidas, Liquibase se para al arrancar (HALT) con un mensaje que dice
+    en qué tabla: hay que dejar una sola fila por fecha y volver a arrancar.
+    Si la restricción ya existe, el cambio se marca como aplicado (MARK_RAN).
+-->
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="002-01-cardio-fecha-unica" author="david">
+        <preConditions onFail="HALT"
+                       onFailMessage="Hay fechas repetidas en dutrilla_training.cardio: deja una sola fila por fecha">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM (SELECT fecha FROM dutrilla_training.cardio
+                GROUP BY fecha HAVING COUNT(*) &gt; 1) repetidas
+            </sqlCheck>
+        </preConditions>
+        <addUniqueConstraint schemaName="dutrilla_training" tableName="cardio"
+                             columnNames="fecha" constraintName="uk_cardio_fecha"/>
+    </changeSet>
+
+    <changeSet id="002-02-superior-fecha-unica" author="david">
+        <preConditions onFail="HALT"
+                       onFailMessage="Hay fechas repetidas en dutrilla_training.superior: deja una sola fila por fecha">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM (SELECT fecha FROM dutrilla_training.superior
+                GROUP BY fecha HAVING COUNT(*) &gt; 1) repetidas
+            </sqlCheck>
+        </preConditions>
+        <addUniqueConstraint schemaName="dutrilla_training" tableName="superior"
+                             columnNames="fecha" constraintName="uk_superior_fecha"/>
+    </changeSet>
+
+    <changeSet id="002-03-inferior-fecha-unica" author="david">
+        <preConditions onFail="HALT"
+                       onFailMessage="Hay fechas repetidas en dutrilla_training.inferior: deja una sola fila por fecha">
+            <sqlCheck expectedResult="0">
+                SELECT COUNT(*) FROM (SELECT fecha FROM dutrilla_training.inferior
+                GROUP BY fecha HAVING COUNT(*) &gt; 1) repetidas
+            </sqlCheck>
+        </preConditions>
+        <addUniqueConstraint schemaName="dutrilla_training" tableName="inferior"
+                             columnNames="fecha" constraintName="uk_inferior_fecha"/>
+    </changeSet>
+
+</databaseChangeLog>
